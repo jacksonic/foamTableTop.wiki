@@ -16,9 +16,7 @@ To figure out:
 
 ### One Frame
 1. New Frame starts
-2. All calculations must be finished at this point; heading and position information for each entity is updated. Flag entities that are found to no longer exist. Flag new entities. Perhaps flag entities that have not changed to save work later.
-3. Remove graphics for entities that no longer exist (ie. projectiles that impact this frame, destroyed enemies)
-4. Add graphics for new entities (ie. newly arrived enemies, explosions)
-5. Update heading and/or position of all entity graphics, except those flagged to have not changed. Entities that no longer exist are skipped because they have already been removed from the graphics side of things.
-6. Remove entities that no longer exist from DAO(s). They're gone for good now.
-7. End of Frame. Calculations for heading/position and existence for each entity are done again, and then a new frame starts.
+2. All calculations must be finished at this point; heading and position information for each entity is updated. Delete data for entities that no longer exist (ie. projectiles that impact this frame, destroyed enemies). Flag new entities. Perhaps flag entities that have not changed to save work later.
+3. Add graphics for new entities (ie. newly arrived enemies, explosions)
+4. Update heading and/or position of all entity graphics, except those flagged to have not changed. Entities that no longer exist are skipped because they have already been removed (make sure it doesn't try to draw things that don't exist).
+5. End of Frame. Calculations for heading/position and existence for each entity are done again, and then a new frame starts.
